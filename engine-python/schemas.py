@@ -1,5 +1,6 @@
 from typing import Literal
 from pydantic import BaseModel, Field
+import time
 
 class PacketEvent(BaseModel) :
     src_ip : str
@@ -9,6 +10,8 @@ class PacketEvent(BaseModel) :
     protocol : Literal["TCP","UDP","ICMP"]
     flags : list[str] = Field(default_factory=list)
     payload_bytes : int = Field(ge=0)
+    domain : str | None = None
+    timestamp : float = Field(default_factory = time.time)
     
 class FlowSummary(BaseModel):
     flow_id : str
