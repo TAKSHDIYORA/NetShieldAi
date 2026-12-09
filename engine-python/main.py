@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from schemas import PacketEvent
 from flow_engine import reconstruct_flows
-
+from ip_trie import ip_to_int
 app = FastAPI(title="netshield-AI")
 
 @app.get("/health")
@@ -26,8 +26,9 @@ def flows_reconstruct(packets : list[PacketEvent]):
             
 
 def main():
-    print()
-              
+   print()      
             
 if __name__ == "__main__":
     main()
+    ip = ip_to_int("193.12.16.1")
+    print(ip)
